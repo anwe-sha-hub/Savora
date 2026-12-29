@@ -1,4 +1,4 @@
-# CouponVault — Frontend Typography Direction
+# Savora — Frontend Typography Direction
 
 > **Status:** Frontend not yet initialized. This document records the approved typography system to apply when frontend development begins.
 
@@ -32,7 +32,7 @@ Inspired by the clean editorial hierarchy of the reference screenshot:
 
 ## Responsive Type Scale & Hierarchy
 
-| Role | Font Family | Style / Weight | Responsive Size (`clamp`) | Line Height | Letter Spacing | Usage in CouponVault |
+| Role | Font Family | Style / Weight | Responsive Size (`clamp`) | Line Height | Letter Spacing | Usage in Savora |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Hero / Display (`h1`)** | `DM Serif Display` | `400` (+ selective `italic`) | `clamp(2.25rem, 4.8vw, 3.75rem)` | `1.10` | `-0.02em` | Main landing/dashboard headline with 1–2 italicized emphasis words |
 | **Section Heading (`h2`)** | `DM Serif Display` | `400` (+ selective `italic`) | `clamp(1.75rem, 3vw, 2.5rem)` | `1.15` | `-0.015em` | Page sections (e.g., Vault Overview, Expiring Soon) |
@@ -45,7 +45,7 @@ Inspired by the clean editorial hierarchy of the reference screenshot:
 
 ---
 
-## Implementation Rules for CouponVault Frontend
+## Implementation Rules for Savora Frontend
 
 1. **Global Application:** Set `DM Sans` on `html, body` and explicitly inherit `font-family: inherit` on `button, input, select, textarea` so browser defaults never leak into form controls.
 2. **Heading Consistency:** Apply `DM Serif Display` (`font-weight: 400`) across `h1, h2, h3` (and `.font-display` utility). Use `<em>` or an italic span selectively for 1–3 highlighted words per display heading rather than italicizing entire paragraphs.

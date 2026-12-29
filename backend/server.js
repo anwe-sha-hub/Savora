@@ -10,7 +10,7 @@ const startServer = async () => {
     try {
         await connectDB();
         app.listen(PORT, () => {
-            console.log(`CouponVault server running on port ${PORT}`);
+            console.log(`Savora server running on port ${PORT}`);
         });
     } catch (error) {
         console.error("Server startup aborted:", error.message);

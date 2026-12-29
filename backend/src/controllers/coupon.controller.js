@@ -38,6 +38,7 @@ const createCoupon = async (req, res) => {
             title,
             code,
             platform,
+            category,
             discountType,
             discountValue,
             expiryDate,
@@ -50,7 +51,7 @@ const createCoupon = async (req, res) => {
             return sendValidationError(res, ["Expiry date must be a valid date."]);
         }
 
-        const coupon = new Coupon({
+        const couponData = {
             title,
             code,
             platform,
@@ -58,10 +59,19 @@ const createCoupon = async (req, res) => {
             discountValue,
             expiryDate,
             minOrderValue,
-            maxDiscount,
             isUsed,
             userId: req.user._id
-        });
+        };
+
+        if (category !== undefined && category !== "") {
+            couponData.category = category;
+        }
+
+        if (maxDiscount !== undefined && maxDiscount !== null && maxDiscount !== "") {
+            couponData.maxDiscount = maxDiscount;
+        }
+
+        const coupon = new Coupon(couponData);
 
         const savedCoupon = await coupon.save();
 
@@ -152,6 +162,7 @@ const updateCoupon = async (req, res) => {
             "title",
             "code",
             "platform",
+            "category",
             "discountType",
             "discountValue",
             "expiryDate",
@@ -162,14 +173,19 @@ const updateCoupon = async (req, res) => {
 
         const body = req.body || {};
         const updates = {};
+        let clearMaxDiscount = false;
 
         for (const field of allowedFields) {
             if (Object.prototype.hasOwnProperty.call(body, field) && body[field] !== undefined) {
-                updates[field] = body[field];
+                if (field === "maxDiscount" && (body[field] === null || body[field] === "")) {
+                    clearMaxDiscount = true;
+                } else {
+                    updates[field] = body[field];
+                }
             }
         }
 
-        if (Object.keys(updates).length === 0) {
+        if (Object.keys(updates).length === 0 && !clearMaxDiscount) {
             return sendValidationError(res, ["No valid editable fields provided for update."]);
         }
 
@@ -186,6 +202,9 @@ const updateCoupon = async (req, res) => {
         }
 
         Object.assign(coupon, updates);
+        if (clearMaxDiscount) {
+            coupon.maxDiscount = undefined;
+        }
         const updatedCoupon = await coupon.save();
 
         return res.status(200).json({

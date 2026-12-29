@@ -16,7 +16,7 @@ app.use("/api/auth", authRoutes);
 // Test route
 app.get("/", (req, res) => {
     res.status(200).json({
-        message: "Welcome to CouponVault API!"
+        message: "Welcome to Savora API!"
     });
 });
 

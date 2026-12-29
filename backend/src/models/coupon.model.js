@@ -22,6 +22,25 @@ const couponSchema = new mongoose.Schema(
             minlength: [2, "Platform name must be at least 2 characters long."],
             maxlength: [60, "Platform name cannot exceed 60 characters."]
         },
+        category: {
+            type: String,
+            trim: true,
+            enum: {
+                values: [
+                    "Food",
+                    "Groceries",
+                    "Fashion",
+                    "Electronics",
+                    "Beauty",
+                    "Travel",
+                    "Lifestyle",
+                    "Payments & Banking"
+                ],
+                message:
+                    "Category must be one of: Food, Groceries, Fashion, Electronics, Beauty, Travel, Lifestyle, or Payments & Banking."
+            },
+            default: "Lifestyle"
+        },
         discountType: {
             type: String,
             required: [true, "Discount type is required."],
