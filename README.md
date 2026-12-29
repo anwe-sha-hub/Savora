@@ -1,399 +1,241 @@
-# Savora
+<div align="center">
 
-**Every offer. One place.**
+<h1>S A V O R A</h1>
 
-Savora is a personal coupon and savings management platform built with the MERN stack. It is designed to help users store, track, and manage discount offers across platforms in one organized, private vault.
+<p><strong>Every offer. One place.</strong></p>
 
-> **Current Scope:** Savora currently implements the Express + MongoDB REST API backend (`backend/`) and defines the approved frontend typography specification ([`TYPOGRAPHY.md`](./TYPOGRAPHY.md)). The React frontend client has not yet been initialized.
+<p>A personal savings vault for the offers scattered across your apps. Save them, organise them, keep an eye on expiry, and track what you actually use.</p>
 
----
+[About](#-whats-savora) • [Features](#-features) • [Architecture](#-architecture) • [Tech Stack](#-tech-stack) • [Run Locally](#-run-locally) • [API](#-api)
 
-## Table of Contents
+![React](https://img.shields.io/badge/React-19-152620?style=for-the-badge&logo=react&logoColor=F2E6D8)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-2E6F40?style=for-the-badge&logo=typescript&logoColor=F2E6D8)
+![Vite](https://img.shields.io/badge/Vite-8-3A221D?style=for-the-badge&logo=vite&logoColor=F29B84)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-152620?style=for-the-badge&logo=tailwindcss&logoColor=F2E6D8)
+![Node.js](https://img.shields.io/badge/Node.js-24-2E6F40?style=for-the-badge&logo=nodedotjs&logoColor=F2E6D8)
+![Express](https://img.shields.io/badge/Express-5-152620?style=for-the-badge&logo=express&logoColor=F2E6D8)
+![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-2E6F40?style=for-the-badge&logo=mongodb&logoColor=F2E6D8)
 
-- [Implemented Features](#implemented-features)
-- [Tech Stack](#tech-stack)
-- [Project Structure](#project-structure)
-- [Prerequisites](#prerequisites)
-- [Local Installation & Setup](#local-installation--setup)
-- [Environment Variables](#environment-variables)
-- [API Endpoint Reference](#api-endpoint-reference)
-- [Current Development Status](#current-development-status)
-- [Future Roadmap](#future-roadmap)
+</div>
 
 ---
 
-## Implemented Features
+## 🪙 What's Savora?
 
-- **User Registration & Login (JWT Authentication):** Account registration and credential-based login issuing signed JSON Web Tokens (`JWT`) with configurable expiration.
-- **Password Hashing with `bcrypt`:** Passwords are automatically salted and hashed (`12` salt rounds) via a Mongoose pre-save hook, excluded from default database queries (`select: false`), and validated against bcrypt's 72-byte UTF-8 ceiling.
-- **Protected API Routes:** Custom `protect` middleware validates `Authorization: Bearer <token>` headers, verifies token signatures, confirms the referenced user still exists, and attaches `req.user` (without the password hash) to downstream handlers.
-- **User-Specific Coupon Storage:** Every `Coupon` document requires an indexed `userId` referencing `User`. All read, update, and delete queries are scoped to the authenticated user.
-- **Coupon CRUD Operations:** Full creation, retrieval (collection and single item), partial updates (`PATCH` restricted to an explicit allowlist of editable fields), and deletion of personal coupons.
-- **Input Validation & Error Handling:** Multi-layered validation across controllers and Mongoose schemas (email format and uniqueness, discount type enums, percentage bounds `<= 100`, finite numeric checks, ObjectId format checks, and boolean/date guards), paired with structured JSON validation errors (`400`), endpoint- and middleware-level error responses (`401`/`404`/`409`/`500`), malformed-JSON handling (`400`), unmatched-route handling (`404`), and a fallback global error handler (`500`).
-- **MongoDB Persistence:** Connection lifecycle managed via Mongoose before starting the HTTP server, with automatic `createdAt` and `updatedAt` timestamps on all `User` and `Coupon` records.
+Discounts and rewards get scattered across payment apps, shopping platforms, bank offers, emails, and messages. Savora brings those offers into one personal space.
+
+Instead of searching through multiple apps to remember where an offer came from or when it expires, users can keep a structured record of their coupons and manage them from a single vault.
+
+**The idea is simple:** saving an offer should take seconds; remembering to use it should not be the hard part.
 
 ---
 
-## Tech Stack
+## ✨ Features
 
-### Implemented (Backend)
-
-Declared dependency version ranges below are taken from `backend/package.json` (`dependencies` and `devDependencies`).
-
-| Layer | Technology | Declared Range (`backend/package.json`) & Notes |
-| :--- | :--- | :--- |
-| **Runtime** | Node.js | CommonJS (`>= 20.19.0` per engine constraints in `backend/package-lock.json`) |
-| **Framework** | Express (`express`) | `^5.3.0` (declared dependency range) |
-| **Database & ODM** | MongoDB + Mongoose (`mongoose`) | `^9.13.1` (declared dependency range) |
-| **Authentication** | `jsonwebtoken` | `^9.0.3` (declared dependency range; Bearer JWT) |
-| **Password Hashing** | `bcrypt` | `^6.0.0` (declared dependency range; 12 salt rounds) |
-| **Middleware & Config** | `cors`, `dotenv` | `^2.8.6`, `^18.0.10` (declared dependency ranges) |
-| **Dev Server** | `nodemon` | `^3.1.14` (declared `devDependencies` range) |
-
-### Design Specification & Planned Stack
-
-| Layer | Technology | Status |
-| :--- | :--- | :--- |
-| **Typography System** | `DM Serif Display` & `DM Sans` | Approved in [`TYPOGRAPHY.md`](./TYPOGRAPHY.md) |
-| **Frontend Client** | React (MERN stack) | Planned (not yet initialized) |
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🔐 Personal Coupon Vault</h3>
+      <p>Register and sign in with JWT-based authentication. Coupon records are associated with the signed-in user, keeping each vault separate.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🎟️ Coupon Management</h3>
+      <p>Add, view, edit, and delete coupons. Keep the code, platform, discount, category, minimum order value, maximum discount, and expiry date together.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>⌛ Expiry & Usage Tracking</h3>
+      <p>Keep track of active, expired, and used offers. Mark a coupon used or make it active again. Copying a code does not automatically mark it as used.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🔎 Find Offers Faster</h3>
+      <p>Search and filter saved coupons by category and status instead of scrolling through an unstructured list.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🇮🇳 India-aware Details</h3>
+      <p>Designed around familiar Indian services and platforms, with INR formatting and India time-zone date handling.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🌗 A Considered Interface</h3>
+      <p>A dark-first visual system with a light theme, editorial typography, responsive layouts, and a ticket-inspired interaction language.</p>
+    </td>
+  </tr>
+</table>
 
 ---
 
-## Project Structure
+## 🔄 How it works
 
-```text
-Savora/
-|-- .gitignore                         # Root ignore rules (node_modules, .env*, build artifacts)
-|-- README.md                          # Project documentation
-|-- TYPOGRAPHY.md                      # Approved frontend typography guidelines
-\-- backend/                           # Express + MongoDB REST API
-    |-- .gitignore                     # Backend ignore rules (node_modules, .env)
-    |-- package.json                   # Dependencies and npm scripts
-    |-- package-lock.json              # Locked dependency tree
-    |-- server.js                      # Entry point: loads .env, connects DB, starts server
-    \-- src/
-        |-- app.js                     # Express app, middleware, routes, 404 & error handlers
-        |-- config/
-        |   \-- db.js                  # MongoDB connection helper via Mongoose
-        |-- controllers/
-        |   |-- auth.controller.js     # Registration and login request handlers
-        |   \-- coupon.controller.js   # User-scoped coupon CRUD handlers
-        |-- middlewares/
-        |   \-- auth.middleware.js     # Bearer JWT verification (`protect`)
-        |-- models/
-        |   |-- user.model.js          # User schema, validation, and bcrypt pre-save hook
-        |   \-- coupon.model.js        # Coupon schema and field-level validation rules
-        \-- routers/
-            |-- auth.routes.js         # `/api/auth` endpoints
-            \-- coupon.routes.js       # `/api/coupons` protected endpoints
+```mermaid
+flowchart LR
+    A["Create an account"] --> B["Save an offer"]
+    B --> C["Organise in your vault"]
+    C --> D["Search and check expiry"]
+    D --> E["Copy or mark as used"]
+    E --> F["Keep savings organised"]
 ```
 
 ---
 
-## Prerequisites
+## 🧰 Tech Stack
 
-- **Node.js** `>= 20.19.0` (required by the current dependency tree in `backend/package-lock.json`)
-- **npm** (bundled with Node.js)
-- **MongoDB** (either a [MongoDB Atlas](https://www.mongodb.com/atlas) cluster or a running local MongoDB server)
-
----
-
-## Local Installation & Setup
-
-1. **Clone repository**
-   ```bash
-   git clone https://github.com/anwe-sha-hub/Savora.git
-   cd Savora/backend
-   ```
-
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
-
-3. **Configure `.env`**
-   Create `backend/.env` with all four environment variables (replace the `<...>` placeholders with your values; `PORT` and `JWT_EXPIRES_IN` default to `5000` and `7d` if omitted):
-   ```env
-   PORT=5000
-   MONGO_URI=mongodb+srv://<username>:<password>@<cluster-url>/<database>?retryWrites=true&w=majority
-   JWT_SECRET=<your-jwt-secret>
-   JWT_EXPIRES_IN=7d
-   ```
-
-4. **Start server**
-   Run the development server (auto-reloads via `nodemon`) or the standard server:
-   ```bash
-   # Development mode
-   npm run dev
-
-   # Standard / production mode
-   npm start
-   ```
-
-5. **Verify server**
-   Send a `GET` request to `http://localhost:5000/` (or your configured `PORT`). You should receive `200 OK` with `{ "message": "Welcome to CouponVault API!" }` (pending branding cleanup from the earlier working name).
-
-> **Note on `npm test`:** No automated test runner is configured yet; `npm test` in `backend/package.json` is currently a placeholder script that exits with `"Error: no test specified"`.
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend** | React 19, TypeScript, Vite |
+| **Styling & UI** | Tailwind CSS v4, Radix UI, Lucide |
+| **Routing & Forms** | React Router, React Hook Form, Zod |
+| **HTTP & State** | Axios, React Context |
+| **Backend** | Node.js, Express 5 |
+| **Database** | MongoDB, Mongoose |
+| **Authentication** | JSON Web Tokens, bcrypt |
+| **Development** | Oxlint, Prettier, npm |
 
 ---
 
-## Environment Variables
+## 🏗️ Architecture
 
-Store all variables in `backend/.env` (never commit `.env` files to version control).
+```mermaid
+flowchart TB
+    U["User"] --> UI["React + TypeScript Client"]
+    UI -->|HTTP /api requests| API["Express REST API"]
+    API --> AUTH["JWT Authentication Middleware"]
+    AUTH --> CTRL["Controllers and Validation"]
+    CTRL --> DB[("MongoDB via Mongoose")]
+```
 
-| Variable | Required | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `PORT` | No | `5000` | Port on which the Express HTTP server listens. |
-| `MONGO_URI` | **Yes** | - | MongoDB connection URI. Server startup aborts if missing or unreachable. |
-| `JWT_SECRET` | **Yes** | - | Secret key used to sign and verify JWT tokens. |
-| `JWT_EXPIRES_IN` | No | `7d` | Expiration window passed to `jsonwebtoken` (e.g., `7d`, `24h`). |
+The client communicates with the Express API through `/api` routes. Protected requests include a JWT Bearer token. Coupon queries are scoped to the authenticated user's ID.
 
 ---
 
-## API Endpoint Reference
+## 📁 Project Structure
 
-**Base URL:** `http://localhost:5000` (or `http://localhost:<PORT>`)
+```text
+Savora/
+├── backend/
+│   ├── src/
+│   │   ├── config/          # MongoDB connection
+│   │   ├── controllers/     # Auth and coupon request handlers
+│   │   ├── middlewares/     # JWT protection
+│   │   ├── models/          # User and coupon schemas
+│   │   ├── routers/         # Auth and coupon routes
+│   │   └── app.js           # Express app and error handling
+│   ├── server.js
+│   └── package.json
+├── client/
+│   ├── src/
+│   │   ├── components/      # Reusable UI and coupon components
+│   │   ├── context/         # Authentication and theme state
+│   │   ├── lib/             # API client
+│   │   ├── pages/           # Landing, auth and vault pages
+│   │   ├── types/           # TypeScript types
+│   │   └── utils/           # Formatting helpers
+│   └── package.json
+├── TYPOGRAPHY.md
+└── README.md
+```
 
-All requests and responses use `application/json`. Protected endpoints require the following HTTP header:
+---
+
+## ⚡ Run Locally
+
+### Prerequisites
+
+- Node.js 20.19.0 or later
+- npm
+- MongoDB Atlas cluster or local MongoDB instance
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/anwe-sha-hub/Savora.git
+cd Savora
+```
+
+### 2. Configure the backend
+
+```bash
+cd backend
+npm install
+```
+
+Create a `.env` file inside `backend/`:
+
+```env
+PORT=5000
+MONGO_URI=<your-mongodb-connection-string>
+JWT_SECRET=<your-jwt-secret>
+JWT_EXPIRES_IN=7d
+```
+
+Start the API:
+
+```bash
+npm run dev
+```
+
+### 3. Start the frontend
+
+Open a second terminal:
+
+```bash
+cd client
+npm install
+npm run dev
+```
+
+Vite starts the frontend locally (usually at `http://localhost:5173`). The development server is configured to proxy `/api` requests to the backend at `http://localhost:5000`.
+
+---
+
+## 🔌 API
+
+All coupon routes are protected and require:
 
 ```http
 Authorization: Bearer <token>
 ```
 
-### Root
+### Authentication — `/api/auth`
 
-| Method | Endpoint | Access | Description |
-| :--- | :--- | :--- | :--- |
-| `GET` | `/` | Public | Basic API health / welcome check. |
-
-<details>
-<summary>Response example (<code>200 OK</code>)</summary>
-
-```json
-{
-  "message": "Welcome to CouponVault API!"
-}
-```
-
-*(Note: Pending branding cleanup - the root API response in `backend/src/app.js` still uses the earlier internal working name `CouponVault`.)*
-
-</details>
-
----
-
-### Authentication (`/api/auth`)
-
-| Method | Endpoint | Access | Description |
-| :--- | :--- | :--- | :--- |
-| `POST` | `/api/auth/register` | Public | Register a new user account. |
-| `POST` | `/api/auth/login` | Public | Authenticate credentials and receive a JWT. |
-| `GET` | `/api/auth/me` | Protected | Return the currently authenticated user profile. |
-
-> **Note:** `GET /api/auth/me` is defined in `backend/src/routers/auth.routes.js` as a verification route for the `protect` middleware.
-
-#### `POST /api/auth/register`
-
-- **Request Body:**
-  - `name` (`string`, required): `2-80` characters (trimmed).
-  - `email` (`string`, required): Valid email address (trimmed, lowercased, unique).
-  - `password` (`string`, required): Minimum `8` characters, non-whitespace-only, maximum `72` UTF-8 bytes.
-- **Responses:**
-  - `201 Created`:
-    ```json
-    {
-      "message": "User registered successfully.",
-      "user": {
-        "_id": "665f1a2b3c4d5e6f7a8b9c0d",
-        "name": "Alex Morgan",
-        "email": "alex@example.com"
-      }
-    }
-    ```
-  - `400 Bad Request` - Validation error (`{ "message": "...", "errors": ["..."] }`).
-  - `409 Conflict` - `{ "message": "Email is already registered." }`.
-  - `500 Internal Server Error` - `{ "message": "Failed to register user due to an internal server error." }`.
-
-#### `POST /api/auth/login`
-
-- **Request Body:**
-  - `email` (`string`, required): Registered email address.
-  - `password` (`string`, required): Account password (non-empty, max `72` UTF-8 bytes).
-- **Responses:**
-  - `200 OK`:
-    ```json
-    {
-      "message": "Login successful.",
-      "token": "<jwt_token>",
-      "user": {
-        "id": "665f1a2b3c4d5e6f7a8b9c0d",
-        "name": "Alex Morgan",
-        "email": "alex@example.com"
-      }
-    }
-    ```
-  - `400 Bad Request` - Validation error (`{ "message": "...", "errors": ["..."] }`).
-  - `401 Unauthorized` - `{ "message": "Invalid email or password." }`.
-  - `500 Internal Server Error` - `{ "message": "Failed to login due to an internal server error." }` (including when `JWT_SECRET` is unset).
-
-#### `GET /api/auth/me`
-
-- **Headers:** `Authorization: Bearer <token>`
-- **Responses:**
-  - `200 OK`:
-    ```json
-    {
-      "user": {
-        "id": "665f1a2b3c4d5e6f7a8b9c0d",
-        "name": "Alex Morgan",
-        "email": "alex@example.com"
-      }
-    }
-    ```
-  - `401 Unauthorized` - Missing/malformed token, invalid/expired token, or user no longer exists.
-  - `500 Internal Server Error` - `{ "message": "Authentication configuration error." }` (if `JWT_SECRET` is unset) or `{ "message": "Failed to authenticate request due to an internal server error." }`.
-
----
-
-### Coupons (`/api/coupons`)
-
-All `/api/coupons` endpoints require a valid Bearer JWT and operate strictly on coupons owned by the authenticated user (`req.user._id`).
-
-| Method | Endpoint | Access | Description |
-| :--- | :--- | :--- | :--- |
-| `POST` | `/api/coupons` | Protected | Create a new coupon for the authenticated user. |
-| `GET` | `/api/coupons` | Protected | List all coupons belonging to the authenticated user. |
-| `GET` | `/api/coupons/:id` | Protected | Retrieve a specific coupon by ID. |
-| `PATCH` | `/api/coupons/:id` | Protected | Partially update an existing coupon by ID. |
-| `DELETE` | `/api/coupons/:id` | Protected | Delete a coupon by ID. |
-
-#### Coupon Schema Fields
-
-| Field | Type | Required | Constraints & Defaults |
-| :--- | :--- | :--- | :--- |
-| `title` | `string` | **Yes** | Trimmed, `2-120` characters. |
-| `code` | `string` | No | Trimmed, automatically uppercased, max `50` characters. |
-| `platform` | `string` | **Yes** | Trimmed, `2-60` characters (e.g., store or service name). |
-| `discountType` | `string` | **Yes** | Lowercased enum: `"percentage"` or `"flat"`. |
-| `discountValue` | `number` | **Yes** | Finite number `> 0` (`>= 0.01`); must be `<= 100` when `discountType` is `"percentage"`. |
-| `expiryDate` | `Date` / ISO string | **Yes** | Valid date value (booleans rejected). |
-| `minOrderValue` | `number` | No | Finite number `>= 0`. Defaults to `0`. |
-| `maxDiscount` | `number` | No | Finite number `>= 0`. |
-| `isUsed` | `boolean` | No | Defaults to `false`. |
-| `userId` | `ObjectId` | Auto | Assigned automatically from `req.user._id` on creation. |
-| `createdAt` / `updatedAt` | `Date` | Auto | Managed automatically by Mongoose timestamps. |
-
-#### `POST /api/coupons`
-
-- **Request Example:**
-  ```json
-  {
-    "title": "20% Off Food Orders",
-    "code": "SAVE20",
-    "platform": "Swiggy",
-    "discountType": "percentage",
-    "discountValue": 20,
-    "expiryDate": "2027-01-31T23:59:59.000Z",
-    "minOrderValue": 299,
-    "maxDiscount": 150
-  }
-  ```
-- **Responses:**
-  - `201 Created` - `{ "message": "Coupon created successfully.", "coupon": { ... } }`
-  - `400 Bad Request` - Validation error (`{ "message": "...", "errors": ["..."] }`).
-  - `401 Unauthorized` - Missing/malformed token, invalid/expired token, or user no longer exists.
-  - `500 Internal Server Error` - Middleware error (`"Authentication configuration error."` / `"Failed to authenticate request due to an internal server error."`) or `{ "message": "Failed to create coupon due to an internal server error." }`.
-
-#### `GET /api/coupons`
-
-- **Responses:**
-  - `200 OK` - `{ "count": 1, "coupons": [ ... ] }`
-  - `401 Unauthorized` - Missing/malformed token, invalid/expired token, or user no longer exists.
-  - `500 Internal Server Error` - Middleware error or `{ "message": "Failed to fetch coupons due to an internal server error." }`.
-
-#### `GET /api/coupons/:id`
-
-- **Responses:**
-  - `200 OK` - `{ "coupon": { ... } }`
-  - `400 Bad Request` - `{ "message": "Invalid coupon ID format.", "errors": ["Invalid coupon ID format."] }`
-  - `401 Unauthorized` - Missing/malformed token, invalid/expired token, or user no longer exists.
-  - `404 Not Found` - `{ "message": "Coupon not found." }` (returned when no matching coupon exists for the authenticated user).
-  - `500 Internal Server Error` - Middleware error or `{ "message": "Failed to fetch coupon due to an internal server error." }`.
-
-#### `PATCH /api/coupons/:id`
-
-- **Editable Fields Allowlist:** `title`, `code`, `platform`, `discountType`, `discountValue`, `expiryDate`, `minOrderValue`, `maxDiscount`, `isUsed`. Unrecognized fields (such as `userId` or `_id`) are ignored; requests without any valid editable fields return `400`.
-- **Responses:**
-  - `200 OK` - `{ "message": "Coupon updated successfully.", "coupon": { ... } }`
-  - `400 Bad Request` - Invalid ID format, no editable fields provided, or schema/cast validation failure (`{ "message": "...", "errors": ["..."] }`).
-  - `401 Unauthorized` - Missing/malformed token, invalid/expired token, or user no longer exists.
-  - `404 Not Found` - `{ "message": "Coupon not found." }` (returned when no matching coupon exists for the authenticated user).
-  - `500 Internal Server Error` - Middleware error or `{ "message": "Failed to update coupon due to an internal server error." }`.
-
-#### `DELETE /api/coupons/:id`
-
-- **Responses:**
-  - `200 OK` - `{ "message": "Coupon deleted successfully.", "coupon": { ... } }`
-  - `400 Bad Request` - `{ "message": "Invalid coupon ID format.", "errors": ["Invalid coupon ID format."] }`
-  - `401 Unauthorized` - Missing/malformed token, invalid/expired token, or user no longer exists.
-  - `404 Not Found` - `{ "message": "Coupon not found." }` (returned when no matching coupon exists for the authenticated user).
-  - `500 Internal Server Error` - Middleware error or `{ "message": "Failed to delete coupon due to an internal server error." }`.
-
----
-
-### Standard Error Handling
-
-- **Validation & Cast Errors (`400 Bad Request`):**
-  ```json
-  {
-    "message": "Discount type must be either 'percentage' or 'flat'.",
-    "errors": [
-      "Discount type must be either 'percentage' or 'flat'."
-    ]
-  }
-  ```
-  - Returned by controller validation checks and Mongoose `ValidationError` / `CastError` handling.
-  - When `errors` contains a single entry, `message` is set to that error string; when multiple validation errors occur, `message` defaults to `"Validation failed."` with every message listed in `errors`.
-  - Invalid coupon `:id` params and Mongoose `CastError` exceptions map to `"Invalid coupon ID format."` or `"Invalid value for <field>."`.
-- **Malformed JSON (`400 Bad Request`):** Caught by the global error handler in `backend/src/app.js` when `err.type === "entity.parse.failed"`, returning `{ "message": "Invalid JSON payload." }` (without an `errors` array).
-- **Authentication Errors (`401 Unauthorized`):**
-  - `protect` middleware returns `{ "message": "Authorization token missing or malformed." }`, `{ "message": "Invalid or expired token." }`, or `{ "message": "User no longer exists." }`.
-  - `POST /api/auth/login` returns `{ "message": "Invalid email or password." }`.
-- **Not Found (`404 Not Found`):**
-  - Unmatched routes reach the fallback 404 handler in `backend/src/app.js` and return `{ "message": "Route not found." }`.
-  - Non-existent or non-owned coupon IDs on `GET`, `PATCH`, and `DELETE` `/api/coupons/:id` return `{ "message": "Coupon not found." }`.
-- **Conflict (`409 Conflict`):** `POST /api/auth/register` returns `{ "message": "Email is already registered." }` (on pre-check or MongoDB `11000` unique-index errors).
-- **Internal Server Errors (`500 Internal Server Error`):**
-  - All route controllers and `protect` catch errors in local `try/catch` blocks and return context-specific messages (e.g., `"Authentication configuration error."` when `JWT_SECRET` is missing in `protect`, `"Failed to authenticate request due to an internal server error."`, `"Failed to register user due to an internal server error."`, `"Failed to login due to an internal server error."`, or `"Failed to <create|fetch|update|delete> coupon(s) due to an internal server error."`).
-  - The global error handler in `backend/src/app.js` catches any unhandled errors outside local `try/catch` blocks and returns `{ "message": "Internal server error." }`.
-
----
-
-## Current Development Status
-
-| Area | Status | Notes |
+| Method | Endpoint | Purpose |
 | :--- | :--- | :--- |
-| **Backend API (`backend/`)** | **Implemented** | Express 5 REST API with MongoDB persistence, bcrypt + JWT auth, `protect` middleware, and user-scoped coupon CRUD. |
-| **Typography & UI Spec (`TYPOGRAPHY.md`)** | **Documented** | Editorial type scale (`DM Serif Display` + `DM Sans`) and accessibility guidelines finalized. |
-| **Frontend Client** | **Not Started** | Frontend application directory and React UI have not yet been initialized. |
-| **Automated Tests** | **Not Configured** | No unit or integration test suite is configured yet (`npm test` is a placeholder). |
-| **Internal Naming Cleanup** | **Pending** | Minor log/welcome strings (`server.js`, `src/app.js`) and `TYPOGRAPHY.md` still reference the earlier working name `CouponVault`. |
+| `POST` | `/api/auth/register` | Create an account |
+| `POST` | `/api/auth/login` | Sign in and receive a JWT |
+| `GET` | `/api/auth/me` | Get the current authenticated user |
+
+### Coupons — `/api/coupons`
+
+| Method | Endpoint | Purpose |
+| :--- | :--- | :--- |
+| `POST` | `/api/coupons` | Create a coupon |
+| `GET` | `/api/coupons` | List the current user's coupons |
+| `GET` | `/api/coupons/:id` | Get one coupon |
+| `PATCH` | `/api/coupons/:id` | Update a coupon |
+| `DELETE` | `/api/coupons/:id` | Delete a coupon |
 
 ---
 
-## Future Roadmap
+## 🎨 Design Direction
 
-The items below are **planned** for future releases and are **not** currently implemented in the repository:
+Savora uses a dark-first palette built around deep forest green, warm cream, and a restrained coral accent. The typography pairs **DM Serif Display** for expressive headings with **DM Sans** for readable interface text.
 
-- **Frontend Web Application**
-  - Initialize the React frontend client and apply the typography system defined in [`TYPOGRAPHY.md`](./TYPOGRAPHY.md).
-  - Build authentication views (registration, login, session persistence) and a personal coupon dashboard.
-- **Discovery, Filtering & Organization**
-  - Add query filtering, search, sorting, and pagination on `GET /api/coupons` (by platform, expiry status, discount type, and `isUsed`).
-  - Support categories, tags, or merchant grouping.
-- **Expiry Alerts & Savings Analytics**
-  - Surface expiring-soon indicators and optional reminder notifications.
-  - Track redeemed savings over time and summarize active vs. used offers.
-- **Security, Quality & Developer Experience**
-  - Add automated unit and API integration tests.
-  - Add an environment template file (none is currently present in the repository), request rate limiting, and production security headers.
-  - Align remaining internal `CouponVault` string references to `Savora`.
+See [`TYPOGRAPHY.md`](./TYPOGRAPHY.md) for the typography specification.
+
+---
+
+## 🧭 What's Next
+
+The product direction includes faster offer capture, screenshot/text-based offer entry, a unified inbox for incoming offers, smarter expiry reminders, and a clearer view of actual savings. These are roadmap ideas, not claims about currently shipped functionality.
+
+---
+
+<div align="center">
+
+**Savora — Every offer. One place.**
+
+Made with care by [Anwesha Jha](https://github.com/anwe-sha-hub)
+
+</div>
