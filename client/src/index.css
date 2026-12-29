@@ -1,0 +1,422 @@
+@import "tailwindcss";
+
+:root {
+  /* Light Brand Palette (Default Reference Tokens) */
+  --savora-forest: #245443;
+  --savora-cream: #f5f0e3;
+  --savora-coral: #f18472;
+
+  /* Background & Surface Tokens */
+  --bg-canvas: #f5f0e3;
+  --bg-surface: #fbf8f1;
+  --bg-surface-elevated: #ffffff;
+  --bg-surface-muted: #ede6d5;
+  --bg-coral-tint: #fbeae5;
+
+  /* Typography & Ink Tokens (WCAG AA+ on cream/surface) */
+  --ink-primary: #162821;
+  --ink-muted: #4b5e56;
+
+  /* Primary & Accent Tokens */
+  --brand-primary: #245443;
+  --brand-primary-hover: #1b4133;
+  --brand-primary-text: #245443;
+  --brand-on-primary: #f5f0e3;
+
+  --brand-accent: #f18472;
+  --brand-accent-hover: #e76e5b;
+  --brand-on-accent: #162821;
+  --brand-accent-text: #a83e2e;
+  --headline-accent: #245443;
+
+  /* Border & Focus Tokens */
+  --line-subtle: #ddd5c3;
+  --line-strong: #847b6a;
+  --focus-ring: #245443;
+
+  /* Showcase & Section-Specific Surface Tokens */
+  --showcase-bg: #245443;
+  --showcase-border: rgba(245, 240, 227, 0.16);
+  --showcase-text: #f5f0e3;
+  --showcase-muted: rgba(245, 240, 227, 0.86);
+  --showcase-eyebrow: #f18472;
+  --showcase-control-bg: #1b4133;
+  --showcase-control-border: rgba(245, 240, 227, 0.34);
+
+  --featured-bg: #245443;
+  --featured-border: #245443;
+  --featured-text: #f5f0e3;
+  --featured-muted: rgba(245, 240, 227, 0.88);
+  --featured-divider: rgba(245, 240, 227, 0.22);
+  --featured-metric: #f18472;
+
+  --cta-bg: #245443;
+  --cta-border: #245443;
+  --cta-text: #f5f0e3;
+  --cta-muted: rgba(245, 240, 227, 0.86);
+
+  /* Ticket Card Tone Tokens (Light Mode) */
+  --ticket-cream-bg: #fbf8f1;
+  --ticket-cream-border: #ddd5c3;
+  --ticket-cream-text: #162821;
+  --ticket-cream-muted: #4b5e56;
+  --ticket-cream-discount: #245443;
+  --ticket-cream-badge-bg: #ede6d5;
+  --ticket-cream-badge-text: #245443;
+  --ticket-cream-code-bg: #f5f0e3;
+  --ticket-cream-code-border: #847b6a;
+
+  --ticket-forest-bg: #1b4133;
+  --ticket-forest-border: rgba(245, 240, 227, 0.25);
+  --ticket-forest-text: #f5f0e3;
+  --ticket-forest-muted: rgba(245, 240, 227, 0.84);
+  --ticket-forest-discount: #f18472;
+  --ticket-forest-badge-bg: #f18472;
+  --ticket-forest-badge-text: #162821;
+  --ticket-forest-code-bg: #245443;
+  --ticket-forest-code-border: rgba(245, 240, 227, 0.32);
+
+  --ticket-coral-bg: #f18472;
+  --ticket-coral-border: rgba(22, 40, 33, 0.2);
+  --ticket-coral-text: #162821;
+  --ticket-coral-muted: rgba(22, 40, 33, 0.82);
+  --ticket-coral-discount: #162821;
+  --ticket-coral-badge-bg: #245443;
+  --ticket-coral-badge-text: #f5f0e3;
+  --ticket-coral-code-bg: rgba(251, 248, 241, 0.92);
+  --ticket-coral-code-border: rgba(22, 40, 33, 0.28);
+
+  /* Textures */
+  --texture-canvas:
+    radial-gradient(rgba(36, 84, 67, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(251, 248, 241, 0.65), rgba(245, 240, 227, 0.25));
+  --texture-showcase:
+    radial-gradient(rgba(245, 240, 227, 0.075) 1px, transparent 1px),
+    radial-gradient(circle at 85% 15%, rgba(241, 132, 114, 0.14), transparent 45%);
+
+  /* Typography Families */
+  --font-family-display: 'DM Serif Display', Georgia, serif;
+  --font-family-sans:
+    'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    sans-serif;
+
+  /* Radius Scale */
+  --radius-control: 0.75rem;
+  --radius-card: 1rem;
+  --radius-modal: 1.5rem;
+  --radius-badge: 9999px;
+
+  /* Shadow Scale */
+  --elev-sm: 0 1px 2px rgba(22, 40, 33, 0.06);
+  --elev-md:
+    0 8px 24px -6px rgba(22, 40, 33, 0.1),
+    0 2px 6px -1px rgba(22, 40, 33, 0.05);
+  --elev-lg:
+    0 18px 40px -12px rgba(22, 40, 33, 0.14),
+    0 6px 14px -4px rgba(22, 40, 33, 0.06);
+
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  /* Approved Dark Mode Palette */
+  --bg-canvas: #0c1713;
+  --bg-surface: #152620;
+  --bg-surface-elevated: #1b3028;
+  --bg-surface-muted: #1b3028;
+  --bg-coral-tint: #3a221d;
+
+  --ink-primary: #f2e6d8;
+  --ink-muted: #b8c7be;
+
+  --brand-primary: #2e6f40;
+  --brand-primary-hover: #255b34;
+  --brand-primary-text: #8fd1a3;
+  --brand-on-primary: #f2e6d8;
+
+  --brand-accent: #f29b84;
+  --brand-accent-hover: #f5ad99;
+  --brand-on-accent: #0c1713;
+  --brand-accent-text: #f29b84;
+  --headline-accent: #f29b84;
+
+  --line-subtle: #2e6f40;
+  --line-strong: #498e5c;
+  --focus-ring: #f29b84;
+
+  /* Showcase & Section-Specific Surface Tokens (Dark Mode) */
+  --showcase-bg: #152620;
+  --showcase-border: #2e6f40;
+  --showcase-text: #f2e6d8;
+  --showcase-muted: #b8c7be;
+  --showcase-eyebrow: #f29b84;
+  --showcase-control-bg: #0c1713;
+  --showcase-control-border: #2e6f40;
+
+  --featured-bg: #3a221d;
+  --featured-border: #f29b84;
+  --featured-text: #f2e6d8;
+  --featured-muted: #b8c7be;
+  --featured-divider: rgba(242, 155, 132, 0.35);
+  --featured-metric: #f29b84;
+
+  --cta-bg: #152620;
+  --cta-border: #2e6f40;
+  --cta-text: #f2e6d8;
+  --cta-muted: #b8c7be;
+
+  /* Ticket Card Tone Tokens (Dark Mode) */
+  --ticket-cream-bg: #0c1713;
+  --ticket-cream-border: #2e6f40;
+  --ticket-cream-text: #f2e6d8;
+  --ticket-cream-muted: #b8c7be;
+  --ticket-cream-discount: #f29b84;
+  --ticket-cream-badge-bg: #152620;
+  --ticket-cream-badge-text: #8fd1a3;
+  --ticket-cream-code-bg: #152620;
+  --ticket-cream-code-border: #2e6f40;
+
+  --ticket-forest-bg: #2e6f40;
+  --ticket-forest-border: rgba(242, 230, 216, 0.35);
+  --ticket-forest-text: #f2e6d8;
+  --ticket-forest-muted: #f2e6d8;
+  --ticket-forest-discount: #f2e6d8;
+  --ticket-forest-badge-bg: #f29b84;
+  --ticket-forest-badge-text: #0c1713;
+  --ticket-forest-code-bg: #0c1713;
+  --ticket-forest-code-border: rgba(242, 230, 216, 0.45);
+
+  --ticket-coral-bg: #3a221d;
+  --ticket-coral-border: #f29b84;
+  --ticket-coral-text: #f2e6d8;
+  --ticket-coral-muted: #b8c7be;
+  --ticket-coral-discount: #f29b84;
+  --ticket-coral-badge-bg: #2e6f40;
+  --ticket-coral-badge-text: #f2e6d8;
+  --ticket-coral-code-bg: #0c1713;
+  --ticket-coral-code-border: #f29b84;
+
+  /* Subtle Dark Textures (No glow/pure black) */
+  --texture-canvas:
+    radial-gradient(rgba(184, 199, 190, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(21, 38, 32, 0.35), rgba(12, 23, 19, 0));
+  --texture-showcase:
+    radial-gradient(rgba(242, 230, 216, 0.06) 1px, transparent 1px),
+    radial-gradient(circle at 85% 15%, rgba(58, 34, 29, 0.55), transparent 50%);
+
+  /* Dark Elevation */
+  --elev-sm: 0 1px 2px rgba(5, 11, 9, 0.35);
+  --elev-md:
+    0 10px 26px -6px rgba(5, 11, 9, 0.52),
+    0 2px 6px -1px rgba(5, 11, 9, 0.3);
+  --elev-lg:
+    0 20px 44px -12px rgba(5, 11, 9, 0.65),
+    0 6px 14px -4px rgba(5, 11, 9, 0.38);
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-elevated: var(--bg-surface-elevated);
+  --color-surface-muted: var(--bg-surface-muted);
+  --color-coral-tint: var(--bg-coral-tint);
+
+  --color-text: var(--ink-primary);
+  --color-text-muted: var(--ink-muted);
+
+  --color-primary: var(--brand-primary);
+  --color-primary-hover: var(--brand-primary-hover);
+  --color-primary-text: var(--brand-primary-text);
+  --color-primary-foreground: var(--brand-on-primary);
+
+  --color-accent: var(--brand-accent);
+  --color-accent-hover: var(--brand-accent-hover);
+  --color-accent-foreground: var(--brand-on-accent);
+  --color-accent-text: var(--brand-accent-text);
+  --color-headline-accent: var(--headline-accent);
+
+  --color-border: var(--line-subtle);
+  --color-border-strong: var(--line-strong);
+  --color-ring: var(--focus-ring);
+
+  --color-showcase: var(--showcase-bg);
+  --color-showcase-border: var(--showcase-border);
+  --color-showcase-text: var(--showcase-text);
+  --color-showcase-muted: var(--showcase-muted);
+  --color-showcase-eyebrow: var(--showcase-eyebrow);
+
+  --color-forest: var(--savora-forest);
+  --color-cream: var(--savora-cream);
+  --color-coral: var(--savora-coral);
+
+  --font-sans: var(--font-family-sans);
+  --font-display: var(--font-family-display);
+  --font-serif: var(--font-family-display);
+
+  --radius-sm: 0.5rem;
+  --radius-md: var(--radius-control);
+  --radius-lg: var(--radius-card);
+  --radius-xl: var(--radius-modal);
+  --radius-pill: var(--radius-badge);
+
+  --shadow-sm: var(--elev-sm);
+  --shadow-md: var(--elev-md);
+  --shadow-lg: var(--elev-lg);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-size: 100%;
+    line-height: 1.55;
+    color: var(--color-text);
+    background-color: var(--color-background);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition:
+      background-color 260ms ease,
+      color 260ms ease;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    font-family: inherit;
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--color-text);
+    background-color: var(--color-background);
+  }
+
+  #root {
+    min-height: 100dvh;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    color: var(--color-text);
+  }
+
+  h1 {
+    font-size: clamp(2.25rem, 4.8vw, 3.75rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+
+  h3 {
+    font-size: clamp(1.25rem, 2vw, 1.625rem);
+    line-height: 1.22;
+    letter-spacing: -0.01em;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-accent-foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      transition: none;
+    }
+
+    *,
+    *::before,
+    *::after {
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Custom desktop coupon cursor active state */
+@media (pointer: fine) and (hover: hover) {
+  html.savora-cursor-active,
+  html.savora-cursor-active * {
+    cursor: none !important;
+  }
+}
+
+/* Subtle editorial textures driven by theme variables */
+.savora-texture-cream {
+  background-image: var(--texture-canvas);
+  background-size: 24px 24px, 100% 100%;
+}
+
+.savora-texture-forest {
+  background-image: var(--texture-showcase);
+  background-size: 26px 26px, 100% 100%;
+}
+
+/* Smooth entrance reveal transitions */
+.savora-reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.savora-reveal[data-visible='true'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Sleeping mascot gentle float */
+@keyframes savora-sleep-float {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: translate3d(0, 2px, 0) scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(2px, -4px, 0) scale(1.05);
+  }
+}
+
+.savora-sleep-z {
+  animation: savora-sleep-float 2.4s ease-in-out infinite;
+}
+
+.savora-sleep-z-delay {
+  animation: savora-sleep-float 2.4s ease-in-out 0.9s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .savora-reveal,
+  .savora-reveal[data-visible='true'] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .savora-sleep-z,
+  .savora-sleep-z-delay {
+    animation: none;
+    opacity: 0.95;
+  }
+}
